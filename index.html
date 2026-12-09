@@ -5,7 +5,370 @@
 <title>我们的韩国旅行 · 2027
 </title>
 
-<link rel="stylesheet" href="style.css">
+<style>
+
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:#f5f5f7;
+  color:#1d1d1f;
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif
+}
+button,input,select,textarea {
+  font:inherit
+}
+button,a {
+  cursor:pointer
+}
+a {
+  color:#0071e3;
+  text-decoration:none
+}
+button {
+  border:0;
+  background:#e8e8ed;
+  color:#1d1d1f;
+  border-radius:22px;
+  padding:9px 17px
+}
+button.primary,button.active {
+  background:#0071e3;
+  color:white
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#ffffffed;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #ddd
+}
+nav,main,footer {
+  max-width:1100px;
+  margin:auto;
+  padding:0 24px
+}
+nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:58px;
+  gap:10px
+}
+nav strong {
+  font-size:18px
+}
+nav a {
+  font-size:13px;
+  color:#424245
+}
+section {
+  margin:42px 0
+}
+.hero {
+  text-align:center;
+  padding:52px 12px 28px
+}
+.eyebrow {
+  font-size:14px;
+  color:#0071e3;
+  font-weight:600
+}
+h1 {
+  font-size:clamp(40px,7vw,76px);
+  line-height:1.15;
+  letter-spacing:-.045em;
+  margin:12px 0
+}
+h2 {
+  font-size:32px;
+  letter-spacing:-.04em;
+  margin:0 0 18px
+}
+h3 {
+  margin:0;
+  font-size:23px;
+  letter-spacing:-.03em
+}
+.muted,small {
+  color:#6e6e73
+}
+.stats,.cities,.tools {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px
+}
+.tile,.day,.panel {
+  background:white;
+  border-radius:24px;
+  padding:24px
+}
+.stats .tile {
+  text-align:center
+}
+.stats b {
+  display:block;
+  font-size:34px;
+  line-height:1.3
+}
+.city {
+  border-radius:24px;
+  overflow:hidden;
+  background:#fff;
+  cursor:pointer
+}
+.city img {
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  display:block;
+  background:#dce5ee
+}
+.city div {
+  padding:18px
+}
+.bar {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:16px 0
+}
+.layout {
+  display:grid;
+  grid-template-columns:190px 1fr;
+  gap:20px;
+  align-items:start
+}
+.sidebar {
+  position:sticky;
+  top:80px;
+  background:white;
+  padding:12px;
+  border-radius:22px
+}
+.sidebar button {
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:4px 0;
+  background:transparent
+}
+.sidebar button.active {
+  background:#e8f2ff;
+  color:#0066cc
+}
+.day {
+  margin-bottom:16px;
+  scroll-margin-top:80px
+}
+.dayhead {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid #eee;
+  padding-bottom:15px
+}
+.activity {
+  display:grid;
+  grid-template-columns:65px 1fr;
+  gap:15px;
+  padding:18px 0;
+  border-bottom:1px solid #eee
+}
+.activity:last-child {
+  border:0
+}
+.activity time {
+  font-weight:600;
+  color:#6e6e73;
+  font-size:13px
+}
+.activity p {
+  font-size:14px;
+  color:#6e6e73;
+  margin:5px 0
+}
+.activity strong {
+  font-size:16px
+}
+.meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  font-size:12px
+}
+.tag {
+  background:#f1f1f4;
+  border-radius:7px;
+  padding:3px 8px;
+  color:#555
+}
+.planned {
+  background:#e5f1ff;
+  color:#0066cc
+}
+.meta button {
+  font-size:12px;
+  padding:4px 10px
+}
+.done strong {
+  text-decoration:line-through;
+  color:#888
+}
+.note {
+  background:#f5f5f7;
+  border-radius:12px;
+  padding:12px;
+  font-size:13px;
+  color:#626267
+}
+.panel label {
+  display:block;
+  padding:10px 0;
+  border-bottom:1px solid #eee
+}
+dialog {
+  border:0;
+  border-radius:24px;
+  width:min(480px,92vw);
+  padding:26px;
+  box-shadow:0 20px 80px #0003
+}
+dialog::backdrop {
+  background:#0005
+}
+dialog label {
+  display:block;
+  margin-top:12px
+}
+dialog input,dialog select,dialog textarea {
+  width:100%;
+  padding:10px;
+  border:1px solid #ddd;
+  border-radius:10px
+}
+footer {
+  padding:30px 24px;
+  color:#777;
+  font-size:12px
+}
+.mobile {
+  display:none
+}
+@media(max-width:720px) {
+  nav,main {
+  padding:0 16px
+}
+nav a {
+  display:none
+}
+.hero {
+  padding:25px 0
+}
+.cities {
+  grid-template-columns:1fr
+}
+.city img {
+  height:180px
+}
+.stats {
+  gap:8px
+}
+.stats .tile {
+  padding:15px 5px
+}
+.stats b {
+  font-size:24px
+}
+.layout {
+  display:block
+}
+.sidebar {
+  display:none
+}
+.mobile {
+  display:block;
+  width:100%;
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:12px;
+  margin-bottom:12px
+}
+.day {
+  padding:17px
+}
+.tools {
+  grid-template-columns:1fr
+}
+.activity {
+  grid-template-columns:52px 1fr;
+  gap:9px
+}
+h2 {
+  font-size:27px
+}
+
+}
+@media print {
+  header,.bar,.sidebar,.mobile,.meta button,.cities,.tools,footer {
+  display:none!important
+}
+.layout {
+  display:block
+}
+.day {
+  break-inside:avoid
+}
+.hero {
+  padding:0
+}
+body {
+  background:white
+}
+
+}
+
+.emoji {
+  display:inline-block;
+  min-width:1.5em;
+  text-align:center;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif
+}
+.flag {
+  display:inline-block;
+  width:.82em;
+  height:.55em;
+  vertical-align:.08em;
+  margin:0 .12em;
+  filter:drop-shadow(0 1px 1px #0002)
+}
+
+/* V4：紧凑首页、路线图及单日选择 */
+.hero {padding:22px 0 10px;margin:20px 0}
+.hero h1 {font-size:clamp(32px,6vw,58px)}
+section {margin:28px 0;scroll-margin-top:76px}
+.routecard {background:white;border-radius:24px;padding:20px;max-width:650px;margin:auto}
+.mapbutton {position:relative;display:block;width:100%;padding:0;background:none;border-radius:18px;overflow:hidden}
+.mapbutton img {display:block;width:100%;max-height:420px;object-fit:contain;background:#e7f3fa}
+.mapbutton span {position:absolute;bottom:10px;right:10px;background:#1d1d1fdd;color:white;padding:5px 12px;border-radius:18px;font-size:12px}
+.datebar {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:12px 0}
+.datebar select {width:100%;min-width:0;background:white;border:1px solid #ddd;border-radius:12px;padding:10px 5px;text-align:center;color:#1d1d1f}
+.datebar button {padding:9px 12px;font-size:14px;white-space:nowrap}
+button:disabled {opacity:.35;cursor:default}
+.edittools {margin:12px 0;color:#626267;font-size:14px}
+summary {cursor:pointer}
+#mapdialog {width:min(760px,96vw);max-height:95vh;padding:12px}
+#mapdialog img {max-height:78vh;object-fit:contain}
+@media(max-width:720px){.routecard{padding:12px}.mapbutton img{max-height:340px}.datebar button{font-size:12px;padding:9px 7px}.datebar select{font-size:13px}.hero h1{font-size:34px}}
+@media print{.datebar,.edittools,.mapbutton span{display:none!important}}
+
+</style>
 
 <header>
 <nav><strong>韩国<svg class="flag" viewBox="0 0 60 40" role="img" aria-label="韩国国旗"><rect width="60" height="40" rx="3" fill="white" stroke="#ddd"/><g transform="translate(30 20) rotate(34)"><circle r="10" fill="#cd2e3a"/><path d="M-10 0 A10 10 0 0 0 10 0 A5 5 0 0 0 0 0 A5 5 0 0 1 -10 0" fill="#0047a0"/></g><g stroke="#111" stroke-width="2.1"><g transform="translate(12 9) rotate(-56)"><path d="M-6 -4H6 M-6 0H6 M-6 4H6"/></g><g transform="translate(48 31) rotate(-56)"><path d="M-6 -4H-1 M1 -4H6 M-6 0H-1 M1 0H6 M-6 4H-1 M1 4H6"/></g><g transform="translate(48 9) rotate(56)"><path d="M-6 -4H-1 M1 -4H6 M-6 0H6 M-6 4H-1 M1 4H6"/></g><g transform="translate(12 31) rotate(56)"><path d="M-6 -4H6 M-6 0H-1 M1 0H6 M-6 4H6"/></g></g></svg>旅行 · 2027</strong><a href="#route">🗺️ 旅行路线</a><a href="#plan">📅 每日行程</a><a href="#check">🧳 出发准备</a><button onclick="window.print()">🖨️ 打印 / PDF</button>
@@ -14,7 +377,7 @@
 <main>
 <section class="hero"><div class="eyebrow">2027年1月16日 — 26日</div><h1>我们的韩国<svg class="flag" viewBox="0 0 60 40" role="img" aria-label="韩国国旗"><rect width="60" height="40" rx="3" fill="white" stroke="#ddd"/><g transform="translate(30 20) rotate(34)"><circle r="10" fill="#cd2e3a"/><path d="M-10 0 A10 10 0 0 0 10 0 A5 5 0 0 0 0 0 A5 5 0 0 1 -10 0" fill="#0047a0"/></g><g stroke="#111" stroke-width="2.1"><g transform="translate(12 9) rotate(-56)"><path d="M-6 -4H6 M-6 0H6 M-6 4H6"/></g><g transform="translate(48 31) rotate(-56)"><path d="M-6 -4H-1 M1 -4H6 M-6 0H-1 M1 0H6 M-6 4H-1 M1 4H6"/></g><g transform="translate(48 9) rotate(56)"><path d="M-6 -4H-1 M1 -4H6 M-6 0H6 M-6 4H-1 M1 4H6"/></g><g transform="translate(12 31) rotate(56)"><path d="M-6 -4H6 M-6 0H-1 M1 0H6 M-6 4H6"/></g></g></svg>旅行</h1><p class="muted">🌋 济州岛 · 🌊 釜山 · 🏙️ 首尔<br>Toh Shan Shan & Ooi Kai Yen</p><a href="#plan">探索每日行程 ↓</a>
 </section><div class="stats"><div class="tile"><b>11</b>旅行天数</div><div class="tile"><b>3</b>目的地</div><div class="tile"><b id="countdown">—</b><span id="countlabel">距离出发（天）</span></div></div>
-<section id="route"><h2>🗺️ 旅行路线图</h2><div class="routecard"><h3>韩国 · 一路向北</h3><p class="muted">🌋 济州岛 → ✈️ 釜山 → 🚄 首尔</p><button class="mapbutton" id="mapopen" aria-label="放大路线图"><img src="route.svg" alt="韩国旅行路线图"><span>⛶ 点击放大</span></button><small>路线示意 · 非实际导航路径</small></div>
+<section id="route"><h2>🗺️ 旅行路线图</h2><div class="routecard"><h3>韩国 · 一路向北</h3><p class="muted">🌋 济州岛 → ✈️ 釜山 → 🚄 首尔</p><button class="mapbutton" id="mapopen" aria-label="放大路线图"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NTAgNTcwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IumfqeWbveaXheihjOi3r+e6v+ekuuaEj+WbviI+PHJlY3Qgd2lkdGg9IjU1MCIgaGVpZ2h0PSI1NzAiIHJ4PSIyMCIgZmlsbD0iI2U3ZjNmYSIvPjxwYXRoIGQ9Ik0zMzEuNCw2Mi4yIEwzMjEuOCw4Mi4zIEwyOTMuMyw4Ny43IEwyNDUuOSw5MS43IEwyMTkuOCwxMjkuMiBMMTg5LjksMTI2LjIgTDE4NS43LDEzMy44IEwxNTMuMiwxMTguMCBMMTQ1LjEsMTMzLjYgTDEyNS40LDE0MC41IEwxMjMuMSwxMjQuOSBMMTA1LjcsMTE3LjIgTDg3LjcsMTA0LjAgTDEwNi4xLDY3LjUgTDEyMS45LDU3LjcgTDExNS45LDQyLjYgTDEyMC43LDMwLjAgTDI5Ny45LDMwLjAgTDMzMS40LDYyLjIgWiIgZmlsbD0iI2U3ZTllNSIgc3Ryb2tlPSIjYTliY2E1IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTg5LjksMTI2LjIgTDIxOS44LDEyOS4yIEwyNDUuOSw5MS43IEwyOTMuMyw4Ny43IEwzMjEuOCw4Mi4zIEwzMzEuNCw2Mi4yIEwzODkuMywxNjAuMSBMNDA1LjksMjEzLjkgTDQwNi40LDMwOS41IEwzODEuMSwzNTUuMiBMMzIwLjUsMzcxLjEgTDI2Ni45LDQwNS41IEwyMDYuNSw0MTIuNiBMMTk5LjEsMzY3LjQgTDIxMS41LDMwNS4yIEwxODEuOSwyMTguOCBMMjMxLjYsMjA0LjggTDE4NS43LDEzMy44IEwxODkuOSwxMjYuMiBaIiBmaWxsPSIjZDVlN2NmIiBzdHJva2U9IiNhOWJjYTUiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik01MDguMSw0NTQuNSBMNTA5LjAsNDU1LjMgTDUwOS4wLDU1Mi45IEw0MjYuMCw1NTIuOSBMNDAyLjQsNTAzLjQgTDQ2NS43LDQ3Ny45IEw1MDAuOSw0MjUuNyBMNTA5LjAsNDIwLjUgTDUwOS4wLDQ1NC41IEw1MDguMSw0NTQuNSBaIiBmaWxsPSIjZTdlOWU1IiBzdHJva2U9IiNhOWJjYTUiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0xNjcgNTAwIFExODMgNDgxIDIxMSA0ODYgUTIzMCA0OTAgMjI2IDUwMiBRMjA1IDUxOCAxODAgNTE1IFExNjYgNTExIDE2NyA1MDBaIiBmaWxsPSIjZDVlN2NmIiBzdHJva2U9IiNhOWJjYTUiLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZmlsbD0iIzc4OTNhNSIgZm9udC1zaXplPSIxNCI+PHRleHQgeD0iNjUiIHk9IjI4NSI+6buE5rW3PC90ZXh0Pjx0ZXh0IHg9IjQzNSIgeT0iMjE1Ij7kuJzmtbc8L3RleHQ+PHRleHQgeD0iMjIwIiB5PSI1NTAiPua1juW3nua1t+WzoTwvdGV4dD48L2c+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA3MWUzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTIwOS41MTAwMDAwMDAwMDAwOCA0ODYuNSBRMzkwIDUwMCAzODAuMDI0OTk5OTk5OTk5MjQgMzQ3LjA2IiBzdHJva2UtZGFzaGFycmF5PSI4IDgiLz48cGF0aCBkPSJNMzgwLjAyNDk5OTk5OTk5OTI0IDM0Ny4wNiBRMzIwIDIyMCAyMzkuNTI1OTk5OTk5OTk5NiAxNDkuMDIxOTk5OTk5OTk5OCIvPjwvZz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzFkMWQxZiI+PHRleHQgeD0iMzM1IiB5PSI0NDAiPuKciCAx5pyIMjDml6U8L3RleHQ+PHRleHQgeD0iMjgwIiB5PSIyMjAiPvCfmoQgMeaciDIy5pelPC90ZXh0PjwvZz48Zz48Y2lyY2xlIGN4PSIyMDkuNTEwMDAwMDAwMDAwMDgiIGN5PSI0ODYuNSIgcj0iMTQiIGZpbGw9IiMwMDcxZTMiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjIwOS41MTAwMDAwMDAwMDAwOCIgeT0iNDkxLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+MTwvdGV4dD48cmVjdCB4PSIyMjAuNTEwMDAwMDAwMDAwMDgiIHk9IjQ0NC41IiB3aWR0aD0iMTE1IiBoZWlnaHQ9IjQ4IiByeD0iOSIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSIyMjcuNTEwMDAwMDAwMDAwMDgiIHk9IjQ2My41IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFkMWQxZiI+5rWO5bee5bKbPC90ZXh0Pjx0ZXh0IHg9IjIyNy41MTAwMDAwMDAwMDAwOCIgeT0iNDgxLjUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2MjYyNjciPjHmnIgxN+KAkzIw5pelPC90ZXh0PjwvZz48Zz48Y2lyY2xlIGN4PSIzODAuMDI0OTk5OTk5OTk5MjQiIGN5PSIzNDcuMDYiIHI9IjE0IiBmaWxsPSIjMDA3MWUzIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzODAuMDI0OTk5OTk5OTk5MjQiIHk9IjM1Mi4wNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIj4yPC90ZXh0PjxyZWN0IHg9IjI1OC4wMjQ5OTk5OTk5OTkyNCIgeT0iMzY1LjA2IiB3aWR0aD0iMTE1IiBoZWlnaHQ9IjQ4IiByeD0iOSIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSIyNjUuMDI0OTk5OTk5OTk5MjQiIHk9IjM4NC4wNiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZDFkMWYiPumHnOWxsTwvdGV4dD48dGV4dCB4PSIyNjUuMDI0OTk5OTk5OTk5MjQiIHk9IjQwMi4wNiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzYyNjI2NyI+MeaciDIw4oCTMjLml6U8L3RleHQ+PC9nPjxnPjxjaXJjbGUgY3g9IjIzOS41MjU5OTk5OTk5OTk2IiBjeT0iMTQ5LjAyMTk5OTk5OTk5OTgiIHI9IjE0IiBmaWxsPSIjMDA3MWUzIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIyMzkuNTI1OTk5OTk5OTk5NiIgeT0iMTU0LjAyMTk5OTk5OTk5OTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+MzwvdGV4dD48cmVjdCB4PSIyNTAuNTI1OTk5OTk5OTk5NiIgeT0iMTA3LjAyMTk5OTk5OTk5OTc5IiB3aWR0aD0iMTE1IiBoZWlnaHQ9IjQ4IiByeD0iOSIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSIyNTcuNTI1OTk5OTk5OTk5NiIgeT0iMTI2LjAyMTk5OTk5OTk5OTc5IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFkMWQxZiI+6aaW5bCUPC90ZXh0Pjx0ZXh0IHg9IjI1Ny41MjU5OTk5OTk5OTk2IiB5PSIxNDQuMDIxOTk5OTk5OTk5OCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzYyNjI2NyI+MeaciDIy4oCTMjXml6U8L3RleHQ+PC9nPjx0ZXh0IHg9IjUxNSIgeT0iMzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiM1MjY1NzQiPuKGkSBOPC90ZXh0Pjwvc3ZnPg==" alt="韩国旅行路线图"><span>⛶ 点击放大</span></button><small>路线示意 · 非实际导航路径</small></div>
 </section>
 <section id="plan"><h2>📅 每日行程</h2><p class="muted" id="summary"></p><div class="datebar"><button id="prev">‹ 上一天</button><select id="mobile" aria-label="选择日期"></select><button id="next">下一天 ›</button></div><details class="edittools"><summary>⚙️ 行程管理</summary><div class="bar"><button class="primary" id="add">＋ 新增活动</button><button id="export">导出修改</button><button id="import">导入修改</button><input type="file" id="file" accept=".json" hidden><button id="reset">恢复原始行程</button></div></details><div id="days"></div>
 </section>
@@ -23,16 +386,634 @@
 </main>
 <footer>韩国冬日之旅 · 图片来源：维基共享资源（Basile Morin，CC BY-SA 4.0；lumoplank，CC0；LEESUNGWOO，CC BY-SA 3.0）。照片仅供参考。
 </footer>
-<dialog id="mapdialog"><button id="mapclose">关闭 ×</button><img src="route.svg" alt="韩国旅行路线图" style="width:100%"></dialog><dialog id="editor">
+<dialog id="mapdialog"><button id="mapclose">关闭 ×</button><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NTAgNTcwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IumfqeWbveaXheihjOi3r+e6v+ekuuaEj+WbviI+PHJlY3Qgd2lkdGg9IjU1MCIgaGVpZ2h0PSI1NzAiIHJ4PSIyMCIgZmlsbD0iI2U3ZjNmYSIvPjxwYXRoIGQ9Ik0zMzEuNCw2Mi4yIEwzMjEuOCw4Mi4zIEwyOTMuMyw4Ny43IEwyNDUuOSw5MS43IEwyMTkuOCwxMjkuMiBMMTg5LjksMTI2LjIgTDE4NS43LDEzMy44IEwxNTMuMiwxMTguMCBMMTQ1LjEsMTMzLjYgTDEyNS40LDE0MC41IEwxMjMuMSwxMjQuOSBMMTA1LjcsMTE3LjIgTDg3LjcsMTA0LjAgTDEwNi4xLDY3LjUgTDEyMS45LDU3LjcgTDExNS45LDQyLjYgTDEyMC43LDMwLjAgTDI5Ny45LDMwLjAgTDMzMS40LDYyLjIgWiIgZmlsbD0iI2U3ZTllNSIgc3Ryb2tlPSIjYTliY2E1IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTg5LjksMTI2LjIgTDIxOS44LDEyOS4yIEwyNDUuOSw5MS43IEwyOTMuMyw4Ny43IEwzMjEuOCw4Mi4zIEwzMzEuNCw2Mi4yIEwzODkuMywxNjAuMSBMNDA1LjksMjEzLjkgTDQwNi40LDMwOS41IEwzODEuMSwzNTUuMiBMMzIwLjUsMzcxLjEgTDI2Ni45LDQwNS41IEwyMDYuNSw0MTIuNiBMMTk5LjEsMzY3LjQgTDIxMS41LDMwNS4yIEwxODEuOSwyMTguOCBMMjMxLjYsMjA0LjggTDE4NS43LDEzMy44IEwxODkuOSwxMjYuMiBaIiBmaWxsPSIjZDVlN2NmIiBzdHJva2U9IiNhOWJjYTUiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik01MDguMSw0NTQuNSBMNTA5LjAsNDU1LjMgTDUwOS4wLDU1Mi45IEw0MjYuMCw1NTIuOSBMNDAyLjQsNTAzLjQgTDQ2NS43LDQ3Ny45IEw1MDAuOSw0MjUuNyBMNTA5LjAsNDIwLjUgTDUwOS4wLDQ1NC41IEw1MDguMSw0NTQuNSBaIiBmaWxsPSIjZTdlOWU1IiBzdHJva2U9IiNhOWJjYTUiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0xNjcgNTAwIFExODMgNDgxIDIxMSA0ODYgUTIzMCA0OTAgMjI2IDUwMiBRMjA1IDUxOCAxODAgNTE1IFExNjYgNTExIDE2NyA1MDBaIiBmaWxsPSIjZDVlN2NmIiBzdHJva2U9IiNhOWJjYTUiLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZmlsbD0iIzc4OTNhNSIgZm9udC1zaXplPSIxNCI+PHRleHQgeD0iNjUiIHk9IjI4NSI+6buE5rW3PC90ZXh0Pjx0ZXh0IHg9IjQzNSIgeT0iMjE1Ij7kuJzmtbc8L3RleHQ+PHRleHQgeD0iMjIwIiB5PSI1NTAiPua1juW3nua1t+WzoTwvdGV4dD48L2c+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA3MWUzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTIwOS41MTAwMDAwMDAwMDAwOCA0ODYuNSBRMzkwIDUwMCAzODAuMDI0OTk5OTk5OTk5MjQgMzQ3LjA2IiBzdHJva2UtZGFzaGFycmF5PSI4IDgiLz48cGF0aCBkPSJNMzgwLjAyNDk5OTk5OTk5OTI0IDM0Ny4wNiBRMzIwIDIyMCAyMzkuNTI1OTk5OTk5OTk5NiAxNDkuMDIxOTk5OTk5OTk5OCIvPjwvZz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzFkMWQxZiI+PHRleHQgeD0iMzM1IiB5PSI0NDAiPuKciCAx5pyIMjDml6U8L3RleHQ+PHRleHQgeD0iMjgwIiB5PSIyMjAiPvCfmoQgMeaciDIy5pelPC90ZXh0PjwvZz48Zz48Y2lyY2xlIGN4PSIyMDkuNTEwMDAwMDAwMDAwMDgiIGN5PSI0ODYuNSIgcj0iMTQiIGZpbGw9IiMwMDcxZTMiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjIwOS41MTAwMDAwMDAwMDAwOCIgeT0iNDkxLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+MTwvdGV4dD48cmVjdCB4PSIyMjAuNTEwMDAwMDAwMDAwMDgiIHk9IjQ0NC41IiB3aWR0aD0iMTE1IiBoZWlnaHQ9IjQ4IiByeD0iOSIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSIyMjcuNTEwMDAwMDAwMDAwMDgiIHk9IjQ2My41IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFkMWQxZiI+5rWO5bee5bKbPC90ZXh0Pjx0ZXh0IHg9IjIyNy41MTAwMDAwMDAwMDAwOCIgeT0iNDgxLjUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2MjYyNjciPjHmnIgxN+KAkzIw5pelPC90ZXh0PjwvZz48Zz48Y2lyY2xlIGN4PSIzODAuMDI0OTk5OTk5OTk5MjQiIGN5PSIzNDcuMDYiIHI9IjE0IiBmaWxsPSIjMDA3MWUzIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzODAuMDI0OTk5OTk5OTk5MjQiIHk9IjM1Mi4wNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIj4yPC90ZXh0PjxyZWN0IHg9IjI1OC4wMjQ5OTk5OTk5OTkyNCIgeT0iMzY1LjA2IiB3aWR0aD0iMTE1IiBoZWlnaHQ9IjQ4IiByeD0iOSIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSIyNjUuMDI0OTk5OTk5OTk5MjQiIHk9IjM4NC4wNiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZDFkMWYiPumHnOWxsTwvdGV4dD48dGV4dCB4PSIyNjUuMDI0OTk5OTk5OTk5MjQiIHk9IjQwMi4wNiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzYyNjI2NyI+MeaciDIw4oCTMjLml6U8L3RleHQ+PC9nPjxnPjxjaXJjbGUgY3g9IjIzOS41MjU5OTk5OTk5OTk2IiBjeT0iMTQ5LjAyMTk5OTk5OTk5OTgiIHI9IjE0IiBmaWxsPSIjMDA3MWUzIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIyMzkuNTI1OTk5OTk5OTk5NiIgeT0iMTU0LjAyMTk5OTk5OTk5OTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+MzwvdGV4dD48cmVjdCB4PSIyNTAuNTI1OTk5OTk5OTk5NiIgeT0iMTA3LjAyMTk5OTk5OTk5OTc5IiB3aWR0aD0iMTE1IiBoZWlnaHQ9IjQ4IiByeD0iOSIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSIyNTcuNTI1OTk5OTk5OTk5NiIgeT0iMTI2LjAyMTk5OTk5OTk5OTc5IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFkMWQxZiI+6aaW5bCUPC90ZXh0Pjx0ZXh0IHg9IjI1Ny41MjU5OTk5OTk5OTk2IiB5PSIxNDQuMDIxOTk5OTk5OTk5OCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzYyNjI2NyI+MeaciDIy4oCTMjXml6U8L3RleHQ+PC9nPjx0ZXh0IHg9IjUxNSIgeT0iMzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiM1MjY1NzQiPuKGkSBOPC90ZXh0Pjwvc3ZnPg==" alt="韩国旅行路线图" style="width:100%"></dialog><dialog id="editor">
 <form id="form"><h3 id="formtitle">编辑活动</h3><label>日期<select id="date"></select></label><label>时间<input id="time" required></label><label>活动名称<input id="name" required></label><label>地点（地图搜索）<input id="place"></label><label>备注<textarea id="detail" rows="3"></textarea></label><div class="bar"><button type="submit" class="primary">保存</button><button type="button" id="cancel">取消</button></div>
 </form>
 </dialog>
 
-<script src="itinerary.js">
+<script>
+// 每日行程：修改这里的日期、时间、标题和说明。
+const itineraryData = [
+  {
+    "date": "2027-01-16",
+    "city": "交通",
+    "title": "启程",
+    "subtitle": "槟城 → 新加坡 → 济州岛",
+    "notes": "原行程列出1月16日航班，具体时间及转机安排以机票为准。",
+    "activities": [
+      {
+        "id": "d0a0",
+        "time": "16:00",
+        "title": "机场值机及出发准备",
+        "kind": "suggested",
+        "category": "航班",
+        "detail": "建议预留时间，以实际机票为准。",
+        "place": "Penang International Airport"
+      },
+      {
+        "id": "d0a1",
+        "time": "晚上",
+        "title": "槟城飞往新加坡及济州岛",
+        "kind": "planned",
+        "category": "航班",
+        "detail": "原表列有该航线，具体航班时间及转机时长待确认。",
+        "place": "Singapore Changi Airport"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-17",
+    "city": "济州岛",
+    "title": "你好，济州岛",
+    "subtitle": "抵达 · 北部海岸",
+    "notes": "09:30取车，住宿三晚，酒店名称及位置待确认。",
+    "activities": [
+      {
+        "id": "d1a0",
+        "time": "清晨",
+        "title": "抵达济州国际机场",
+        "kind": "planned",
+        "category": "航班",
+        "detail": "原表为清晨抵达，具体时间待确认。",
+        "place": "Jeju International Airport"
+      },
+      {
+        "id": "d1a1",
+        "time": "09:30",
+        "title": "领取租赁汽车",
+        "kind": "planned",
+        "category": "自驾",
+        "detail": "原计划租车三天，确认取车地点及冬季路况。",
+        "place": "Jeju International Airport"
+      },
+      {
+        "id": "d1a2",
+        "time": "11:00",
+        "title": "涯月海岸咖啡馆",
+        "kind": "suggested",
+        "category": "咖啡",
+        "detail": "长途飞行后轻松休息，疲惫时可跳过。",
+        "place": "Aewol Cafe Street, Jeju"
+      },
+      {
+        "id": "d1a3",
+        "time": "14:30",
+        "title": "梨湖木筏海滩灯塔",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "济州市附近的海岸拍照点，可选。",
+        "place": "Iho Tewoo Beach, Jeju"
+      },
+      {
+        "id": "d1a4",
+        "time": "15:00",
+        "title": "入住济州酒店",
+        "kind": "planned",
+        "category": "酒店",
+        "detail": "第一晚，共三晚，酒店名称待确认。",
+        "place": "Jeju City, Jeju"
+      },
+      {
+        "id": "d1a5",
+        "time": "18:00",
+        "title": "东门市场及晚餐",
+        "kind": "suggested",
+        "category": "美食",
+        "detail": "轻松享用晚餐及小吃。",
+        "place": "Dongmun Traditional Market, Jeju"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-18",
+    "city": "济州岛",
+    "title": "火山与东海岸",
+    "subtitle": "自驾 · 世界遗产",
+    "notes": "预留驾驶时间，城山登顶视天气而定，注意结冰路面。",
+    "activities": [
+      {
+        "id": "d2a0",
+        "time": "09:00",
+        "title": "自驾前往城山",
+        "kind": "suggested",
+        "category": "自驾",
+        "detail": "从济州市出发约一小时以上，视交通和天气而定。",
+        "place": "Seongsan Ilchulbong, Seogwipo"
+      },
+      {
+        "id": "d2a1",
+        "time": "10:30",
+        "title": "城山日出峰",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "世界遗产火山地貌，冬季开放时间需确认。",
+        "place": "Seongsan Ilchulbong, Jeju"
+      },
+      {
+        "id": "d2a2",
+        "time": "12:30",
+        "title": "城山附近午餐",
+        "kind": "suggested",
+        "category": "美食",
+        "detail": "享用热腾腾的韩餐，稍作休息。",
+        "place": "Seongsan-eup, Seogwipo"
+      },
+      {
+        "id": "d2a3",
+        "time": "14:00",
+        "title": "涉地可支",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "欣赏海崖与海景，一月风较大。",
+        "place": "Seopjikoji, Jeju"
+      },
+      {
+        "id": "d2a4",
+        "time": "16:00",
+        "title": "广峙其海滩",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "可选短暂停留，欣赏日出峰景色。",
+        "place": "Gwangchigi Beach, Jeju"
+      },
+      {
+        "id": "d2a5",
+        "time": "18:00",
+        "title": "返回酒店及晚餐",
+        "kind": "suggested",
+        "category": "休息",
+        "detail": "自驾一天后轻松休息。",
+        "place": "Jeju City, Jeju"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-19",
+    "city": "济州岛",
+    "title": "济州西部慢旅行",
+    "subtitle": "海滩 · 茶园 · 咖啡",
+    "notes": "天气不佳时可改为室内咖啡馆或博物馆。",
+    "activities": [
+      {
+        "id": "d3a0",
+        "time": "09:30",
+        "title": "挟才海水浴场",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "冬季也能欣赏碧蓝海岸。",
+        "place": "Hyeopjae Beach, Jeju"
+      },
+      {
+        "id": "d3a1",
+        "time": "11:30",
+        "title": "翰林附近午餐",
+        "kind": "suggested",
+        "category": "美食",
+        "detail": "选择舒适的海边餐厅。",
+        "place": "Hallim-eup, Jeju"
+      },
+      {
+        "id": "d3a2",
+        "time": "13:30",
+        "title": "雪绿茶博物馆及咖啡馆",
+        "kind": "suggested",
+        "category": "咖啡",
+        "detail": "品尝绿茶甜点，室内休息。",
+        "place": "Osulloc Tea Museum, Jeju"
+      },
+      {
+        "id": "d3a3",
+        "time": "15:30",
+        "title": "山茶花之丘（可选）",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "冬季山茶花，花期及开放情况需确认。",
+        "place": "Camellia Hill, Jeju"
+      },
+      {
+        "id": "d3a4",
+        "time": "18:00",
+        "title": "返回酒店并整理行李",
+        "kind": "suggested",
+        "category": "休息",
+        "detail": "准备次日上午的国内航班。",
+        "place": "Jeju City, Jeju"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-20",
+    "city": "釜山",
+    "title": "从济州到釜山",
+    "subtitle": "机场 · 海边夜景",
+    "notes": "原计划09:30机场候机，11:30航班LJ2762，具体以机票为准。",
+    "activities": [
+      {
+        "id": "d4a0",
+        "time": "08:30",
+        "title": "归还租车及前往机场",
+        "kind": "suggested",
+        "category": "自驾",
+        "detail": "建议预留时间，确认还车流程。",
+        "place": "Jeju International Airport"
+      },
+      {
+        "id": "d4a1",
+        "time": "09:30",
+        "title": "机场候机",
+        "kind": "planned",
+        "category": "航班",
+        "detail": "原表约09:30。",
+        "place": "Jeju International Airport"
+      },
+      {
+        "id": "d4a2",
+        "time": "11:30",
+        "title": "搭乘LJ2762飞往釜山",
+        "kind": "planned",
+        "category": "航班",
+        "detail": "航班编号来自原表，时刻尚未独立核实。",
+        "place": "Gimhae International Airport"
+      },
+      {
+        "id": "d4a3",
+        "time": "15:00",
+        "title": "入住釜山酒店或寄存行李",
+        "kind": "planned",
+        "category": "酒店",
+        "detail": "第一晚，共两晚，酒店名称待确认。",
+        "place": "Busan, South Korea"
+      },
+      {
+        "id": "d4a4",
+        "time": "17:30",
+        "title": "广安里海滩日落散步",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "海边咖啡馆及广安大桥景色。",
+        "place": "Gwangalli Beach, Busan"
+      },
+      {
+        "id": "d4a5",
+        "time": "19:00",
+        "title": "欣赏大桥夜景并享用晚餐",
+        "kind": "suggested",
+        "category": "美食",
+        "detail": "选择室内海景餐厅。",
+        "place": "Gwangalli Beach, Busan"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-21",
+    "city": "釜山",
+    "title": "釜山海岸线",
+    "subtitle": "海边寺庙 · 胶囊列车 · 购物",
+    "notes": "胶囊列车受天气影响，建议提前预约。",
+    "activities": [
+      {
+        "id": "d5a0",
+        "time": "09:00",
+        "title": "海东龙宫寺",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "海边寺庙，预留交通时间。",
+        "place": "Haedong Yonggungsa, Busan"
+      },
+      {
+        "id": "d5a1",
+        "time": "11:30",
+        "title": "海云台海滩及午餐",
+        "kind": "suggested",
+        "category": "美食",
+        "detail": "海滨步道、咖啡馆及餐厅。",
+        "place": "Haeundae Beach, Busan"
+      },
+      {
+        "id": "d5a2",
+        "time": "13:30",
+        "title": "海云台天空胶囊列车或海岸列车",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "尾浦至青沙浦海岸路线，运营时建议预约。",
+        "place": "Haeundae Blueline Park Mipo Station, Busan"
+      },
+      {
+        "id": "d5a3",
+        "time": "16:00",
+        "title": "新世界百货Centum City",
+        "kind": "suggested",
+        "category": "购物",
+        "detail": "大型百货商场，适合冬季室内活动。",
+        "place": "Shinsegae Centum City, Busan"
+      },
+      {
+        "id": "d5a4",
+        "time": "19:00",
+        "title": "晚餐及自由活动",
+        "kind": "suggested",
+        "category": "美食",
+        "detail": "返回酒店附近或广安里。",
+        "place": "Busan, South Korea"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-22",
+    "city": "首尔",
+    "title": "乘高铁前往首尔",
+    "subtitle": "彩色村庄 · 高铁 · 夜景",
+    "notes": "原计划16:00乘车，19:00入住首尔酒店，车票待确认。",
+    "activities": [
+      {
+        "id": "d6a0",
+        "time": "09:30",
+        "title": "甘川文化村",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "彩色山坡街道，注意台阶及寒风。",
+        "place": "Gamcheon Culture Village, Busan"
+      },
+      {
+        "id": "d6a1",
+        "time": "12:00",
+        "title": "南浦洞午餐及购物",
+        "kind": "suggested",
+        "category": "美食",
+        "detail": "方便之后前往釜山站。",
+        "place": "Nampo-dong, Busan"
+      },
+      {
+        "id": "d6a2",
+        "time": "14:30",
+        "title": "前往釜山站",
+        "kind": "suggested",
+        "category": "高铁",
+        "detail": "预留充足候车时间。",
+        "place": "Busan Station, Busan"
+      },
+      {
+        "id": "d6a3",
+        "time": "16:00",
+        "title": "搭乘KTX前往首尔",
+        "kind": "planned",
+        "category": "高铁",
+        "detail": "原表约16:00，查询韩国铁路官方订票。",
+        "place": "Seoul Station, Seoul"
+      },
+      {
+        "id": "d6a4",
+        "time": "19:00",
+        "title": "入住首尔酒店",
+        "kind": "planned",
+        "category": "酒店",
+        "detail": "第一晚，共三晚。",
+        "place": "Seoul, South Korea"
+      },
+      {
+        "id": "d6a5",
+        "time": "20:00",
+        "title": "酒店附近晚餐",
+        "kind": "suggested",
+        "category": "美食",
+        "detail": "交通日不安排大型景点。",
+        "place": "Seoul, South Korea"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-23",
+    "city": "首尔",
+    "title": "古今交融的首尔",
+    "subtitle": "宫殿 · 韩屋 · 夜间购物",
+    "notes": "北村部分住宅区有参观时间限制，请遵守现场指示。",
+    "activities": [
+      {
+        "id": "d7a0",
+        "time": "09:30",
+        "title": "景福宫",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "经典王宫，周六避开通常的周二休馆。",
+        "place": "Gyeongbokgung Palace, Seoul"
+      },
+      {
+        "id": "d7a1",
+        "time": "11:30",
+        "title": "北村韩屋村",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "尊重居民及现场参观时间限制。",
+        "place": "Bukchon Hanok Village, Seoul"
+      },
+      {
+        "id": "d7a2",
+        "time": "13:00",
+        "title": "仁寺洞午餐及画廊",
+        "kind": "suggested",
+        "category": "美食",
+        "detail": "商店、茶馆、纪念品及室内餐厅。",
+        "place": "Insadong, Seoul"
+      },
+      {
+        "id": "d7a3",
+        "time": "15:00",
+        "title": "益善洞咖啡馆",
+        "kind": "suggested",
+        "category": "咖啡",
+        "detail": "特色小巷及温暖的室内休息空间。",
+        "place": "Ikseon-dong, Seoul"
+      },
+      {
+        "id": "d7a4",
+        "time": "18:30",
+        "title": "明洞晚餐及购物",
+        "kind": "suggested",
+        "category": "购物",
+        "detail": "百货、美妆及餐厅。",
+        "place": "Myeongdong, Seoul"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-24",
+    "city": "首尔",
+    "title": "现代首尔",
+    "subtitle": "创意咖啡馆 · 商场",
+    "notes": "冬季适合室内活动，按喜好灵活调整。",
+    "activities": [
+      {
+        "id": "d8a0",
+        "time": "10:00",
+        "title": "圣水洞咖啡及设计商店",
+        "kind": "suggested",
+        "category": "咖啡",
+        "detail": "独立咖啡馆和创意零售。",
+        "place": "Seongsu-dong, Seoul"
+      },
+      {
+        "id": "d8a1",
+        "time": "13:00",
+        "title": "COEX商场及星空图书馆",
+        "kind": "suggested",
+        "category": "购物",
+        "detail": "适合寒冷天气的室内购物及拍照。",
+        "place": "Starfield COEX Mall, Seoul"
+      },
+      {
+        "id": "d8a2",
+        "time": "16:30",
+        "title": "奉恩寺（可选）",
+        "kind": "suggested",
+        "category": "景点",
+        "detail": "紧邻COEX，视天气安排。",
+        "place": "Bongeunsa Temple, Seoul"
+      },
+      {
+        "id": "d8a3",
+        "time": "19:00",
+        "title": "江南晚餐",
+        "kind": "suggested",
+        "category": "美食",
+        "detail": "舒适餐厅及轻松夜晚。",
+        "place": "Gangnam, Seoul"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-25",
+    "city": "首尔",
+    "title": "韩国最后一天",
+    "subtitle": "购物 · 机场",
+    "notes": "原表为25日晚候机及返程，机场及航班时间待确认。",
+    "activities": [
+      {
+        "id": "d9a0",
+        "time": "10:00",
+        "title": "酒店退房及寄存行李",
+        "kind": "suggested",
+        "category": "酒店",
+        "detail": "确认退房及寄存安排。",
+        "place": "Seoul, South Korea"
+      },
+      {
+        "id": "d9a1",
+        "time": "11:00",
+        "title": "汝矣岛现代百货首尔店",
+        "kind": "suggested",
+        "category": "购物",
+        "detail": "大型现代商场，适合轻松度过最后一天。",
+        "place": "The Hyundai Seoul, Yeouido"
+      },
+      {
+        "id": "d9a2",
+        "time": "14:00",
+        "title": "午餐及最后购物",
+        "kind": "suggested",
+        "category": "美食",
+        "detail": "灵活安排，预留取行李时间。",
+        "place": "Seoul, South Korea"
+      },
+      {
+        "id": "d9a3",
+        "time": "18:30",
+        "title": "前往机场",
+        "kind": "suggested",
+        "category": "交通",
+        "detail": "机场及交通时间未确认，以机票为准。",
+        "place": "Incheon International Airport"
+      },
+      {
+        "id": "d9a4",
+        "time": "19:30",
+        "title": "机场候机",
+        "kind": "planned",
+        "category": "航班",
+        "detail": "原表约19:30。",
+        "place": "Incheon International Airport"
+      },
+      {
+        "id": "d9a5",
+        "time": "深夜",
+        "title": "首尔经新加坡返回槟城",
+        "kind": "planned",
+        "category": "航班",
+        "detail": "原表为深夜返程，具体日期及时间以机票为准。",
+        "place": "Incheon International Airport"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-26",
+    "city": "交通",
+    "title": "踏上归途",
+    "subtitle": "抵达 · 返程缓冲",
+    "notes": "原表截至25日，26日为推测的返程缓冲日，并非已确认抵达日期。",
+    "activities": [
+      {
+        "id": "d10a0",
+        "time": "待确认",
+        "title": "转机及抵达家中",
+        "kind": "suggested",
+        "category": "航班",
+        "detail": "确认新加坡至槟城的转机及抵达时间。",
+        "place": "Penang International Airport"
+      }
+    ]
+  }
+];
+
 </script>
 
 
-<script src="app.js">
+<script>
+
+const original=itineraryData, key='korea-apple-zh-v1', $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x)), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let state={days:clone(original),done:{},checks:{}},filter='全部',day=original[0].date,editing=null;try{let v=JSON.parse(localStorage.getItem(key));if(v&&Array.isArray(v.days)&&v.days.length===11&&v.days.every(d=>d&&Array.isArray(d.activities)))state={days:v.days,done:v.done||{},checks:v.checks||{}}}catch{}
+
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('无法保存到浏览器，请导出备份。')}}
+
+const fmt=x=>new Date(x+'T12:00:00').toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'});
+
+const photos=["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg/960px-Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Gwangan_Bridge_and_Gwangalli_Beach_-_Gwangalli2721.jpg/960px-Gwangan_Bridge_and_Gwangalli_Beach_-_Gwangalli2721.jpg", "https://upload.wikimedia.org/wikipedia/commons/7/7f/%EB%8F%84%EC%8B%9C%EC%99%80%EC%9D%98_%EA%B3%B5%EC%A1%B4.jpg"];
+
+const cities=['济州岛','釜山','首尔'];
+
+function cityIcon(c){return ({'济州岛':'🌋','釜山':'🌊','首尔':'🏙️','交通':'✈️'})[c]||'📅'}
+
+function activityIcon(a){const t=a.title||'';const rules=[[/租车|租赁汽车|自驾|取车|还车/,'🚗'],[/机场|候机|值机/,'🛫'],[/高铁|KTX|列车|火车|釜山站/,'🚄'],[/飞往|航班|转机/,'✈️'],[/咖啡|茶博物馆|茶园/,'☕'],[/午餐|晚餐|早餐|美食|餐厅|小吃/,'🍽️'],[/酒店|入住|退房/,'🏨'],[/购物|百货|商场|商店/,'🛍️'],[/海滩|海岸|海景|海水浴场/,'🌊'],[/龙宫寺|奉恩寺/,'🛕'],[/景福宫|韩屋/,'🏯'],[/日出峰|城山/,'🌋'],[/山茶花/,'🌺'],[/图书馆/,'📚'],[/夜景|日落/,'🌇'],[/行李/,'🧳']];return rules.find(([r])=>r.test(t))?.[1]||({'航班':'✈️','自驾':'🚗','交通':'🚇','高铁':'🚄','咖啡':'☕','美食':'🍽️','酒店':'🏨','购物':'🛍️','景点':'📸','休息':'🛌'})[a.category]||'📌'}
+
+function render(){let selected=state.days.find(d=>d.date===day)||state.days[0];day=selected.date;let idx=state.days.indexOf(selected);$('summary').textContent=`第 ${idx+1} / ${state.days.length} 天 · ${selected.activities.length} 项活动 · 已完成 ${selected.activities.filter(a=>state.done[a.id]).length} 项`;$('mobile').innerHTML=state.days.map(d=>`<option value="${d.date}">${fmt(d.date)} · ${d.city}</option>`).join('');$('mobile').value=day;$('prev').disabled=idx===0;$('next').disabled=idx===state.days.length-1;$('days').innerHTML=[selected].map(d=>`<article class="day"><div class="dayhead"><div><small>第 ${original.findIndex(x=>x.date===d.date)+1} 天 · ${fmt(d.date)}</small><h3>${cityIcon(d.city)} ${esc(d.title)}</h3><small>${esc(d.subtitle)}</small></div><span class="tag">${esc(d.city)}</span></div>${d.activities.map(a=>`<div class="activity ${state.done[a.id]?'done':''}"><time>${esc(a.time)}</time><div><strong><span class="emoji">${activityIcon(a)}</span> ${esc(a.title)}</strong><p>${esc(a.detail)}</p><div class="meta"><span class="tag ${a.kind==='planned'?'planned':''}">${a.kind==='planned'?'原定行程':'推荐安排'}</span><span>${esc(a.category)}</span>${a.place?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.place)}">📍 地图 ↗</a>`:''}<button data-action="done" data-id="${esc(a.id)}">${state.done[a.id]?'已完成 ✓':'完成'}</button><button data-action="edit" data-id="${esc(a.id)}">编辑</button><button data-action="delete" data-id="${esc(a.id)}">删除</button></div></div></div>`).join('')}<div class="note">${esc(d.notes)}</div></article>`).join('')||'<p>没有符合条件的行程。</p>'}
+
+function openEdit(a,d){editing=a?.id||null;$('formtitle').textContent=a?'编辑活动':'新增活动';$('date').innerHTML=state.days.map(x=>`<option value="${x.date}">${fmt(x.date)}</option>`).join('');$('date').value=d||state.days[0].date;for(const [id,k] of [['time','time'],['name','title'],['place','place'],['detail','detail']])$(id).value=a?.[k]||'';$('editor').showModal()}
+
+function shiftDay(n){let i=state.days.findIndex(d=>d.date===day);if(state.days[i+n]){day=state.days[i+n].date;render()}}
+$('prev').onclick=()=>shiftDay(-1);
+$('next').onclick=()=>shiftDay(1);
+$('mapopen').onclick=()=>$('mapdialog').showModal();
+$('mapclose').onclick=()=>$('mapdialog').close();
+$('mobile').onchange=e=>{day=e.target.value;filter='全部';render()};
+
+$('days').onclick=e=>{let b=e.target.closest('[data-action]');if(!b)return;let id=b.dataset.id,d=state.days.find(d=>d.activities.some(a=>a.id===id)),a=d.activities.find(a=>a.id===id);if(b.dataset.action==='edit'){openEdit(a,d.date);return}if(b.dataset.action==='done')state.done[id]=!state.done[id];if(b.dataset.action==='delete'&&confirm('确定删除这项活动？'))d.activities=d.activities.filter(a=>a.id!==id);save();render()};
+
+$('add').onclick=()=>openEdit(null,day==='全部'?null:day);
+
+$('cancel').onclick=()=>$('editor').close();
+
+$('form').onsubmit=e=>{e.preventDefault();let old=state.days.find(d=>d.activities.some(a=>a.id===editing)),a=old?.activities.find(a=>a.id===editing)||{id:'custom-'+Date.now(),kind:'suggested',category:'自定义'};Object.assign(a,{time:$('time').value,title:$('name').value,place:$('place').value,detail:$('detail').value});let target=state.days.find(d=>d.date===$('date').value);if(old!==target){if(old)old.activities=old.activities.filter(x=>x.id!==editing);target.activities.push(a)}target.activities.sort((a,b)=>a.time.localeCompare(b.time));save();$('editor').close();day=target.date;filter='全部';render()};
+
+const checks=['确认所有航班及返程日期','确认济州岛取车及还车','确认1月22日KTX车票（以官方售票时间为准）','确认海云台天空胶囊列车预约及天气','准备保暖内衣、防风外套及冬季鞋'];function renderChecks(){$('checks').innerHTML=checks.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${state.checks[i]?'checked':''}> ${c}</label>`).join('')}
+
+$('checks').onchange=e=>{state.checks[e.target.dataset.i]=e.target.checked;save()};
+
+$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='韩国旅行备份.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+
+$('import').onclick=()=>$('file').click();
+
+$('file').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if(!Array.isArray(v.days)||v.days.length!==11||!v.days.every(d=>Array.isArray(d.activities)&&original.some(x=>x.date===d.date)))throw Error();state={days:v.days,done:v.done||{},checks:v.checks||{}};save();render();renderChecks()}catch{alert('无法导入此备份文件。')}e.target.value=''};
+
+$('reset').onclick=()=>{if(confirm('确定清除所有个人修改？')){state={days:clone(original),done:{},checks:{}};save();render();renderChecks()}};
+
+let n=Math.ceil((new Date('2027-01-16T00:00:00+09:00')-Date.now())/86400000);$('countdown').textContent=Math.max(0,n);if(n<=0)$('countlabel').textContent='出发日已到';render();renderChecks();
 </script>
 
 </html>
