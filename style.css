@@ -341,3 +341,21 @@ body {
   filter:drop-shadow(0 1px 1px #0002)
 }
 
+/* V4：紧凑首页、路线图及单日选择 */
+.hero {padding:22px 0 10px;margin:20px 0}
+.hero h1 {font-size:clamp(32px,6vw,58px)}
+section {margin:28px 0;scroll-margin-top:76px}
+.routecard {background:white;border-radius:24px;padding:20px;max-width:650px;margin:auto}
+.mapbutton {position:relative;display:block;width:100%;padding:0;background:none;border-radius:18px;overflow:hidden}
+.mapbutton img {display:block;width:100%;max-height:420px;object-fit:contain;background:#e7f3fa}
+.mapbutton span {position:absolute;bottom:10px;right:10px;background:#1d1d1fdd;color:white;padding:5px 12px;border-radius:18px;font-size:12px}
+.datebar {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:12px 0}
+.datebar select {width:100%;min-width:0;background:white;border:1px solid #ddd;border-radius:12px;padding:10px 5px;text-align:center;color:#1d1d1f}
+.datebar button {padding:9px 12px;font-size:14px;white-space:nowrap}
+button:disabled {opacity:.35;cursor:default}
+.edittools {margin:12px 0;color:#626267;font-size:14px}
+summary {cursor:pointer}
+#mapdialog {width:min(760px,96vw);max-height:95vh;padding:12px}
+#mapdialog img {max-height:78vh;object-fit:contain}
+@media(max-width:720px){.routecard{padding:12px}.mapbutton img{max-height:340px}.datebar button{font-size:12px;padding:9px 7px}.datebar select{font-size:13px}.hero h1{font-size:34px}}
+@media print{.datebar,.edittools,.mapbutton span{display:none!important}}

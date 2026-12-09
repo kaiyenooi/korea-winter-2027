@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>韩国旅行 · 2027
+<title>我们的韩国旅行 · 2027
 </title>
 
 <link rel="stylesheet" href="style.css">
@@ -14,16 +14,16 @@
 <main>
 <section class="hero"><div class="eyebrow">2027年1月16日 — 26日</div><h1>我们的韩国<svg class="flag" viewBox="0 0 60 40" role="img" aria-label="韩国国旗"><rect width="60" height="40" rx="3" fill="white" stroke="#ddd"/><g transform="translate(30 20) rotate(34)"><circle r="10" fill="#cd2e3a"/><path d="M-10 0 A10 10 0 0 0 10 0 A5 5 0 0 0 0 0 A5 5 0 0 1 -10 0" fill="#0047a0"/></g><g stroke="#111" stroke-width="2.1"><g transform="translate(12 9) rotate(-56)"><path d="M-6 -4H6 M-6 0H6 M-6 4H6"/></g><g transform="translate(48 31) rotate(-56)"><path d="M-6 -4H-1 M1 -4H6 M-6 0H-1 M1 0H6 M-6 4H-1 M1 4H6"/></g><g transform="translate(48 9) rotate(56)"><path d="M-6 -4H-1 M1 -4H6 M-6 0H6 M-6 4H-1 M1 4H6"/></g><g transform="translate(12 31) rotate(56)"><path d="M-6 -4H6 M-6 0H-1 M1 0H6 M-6 4H6"/></g></g></svg>旅行</h1><p class="muted">🌋 济州岛 · 🌊 釜山 · 🏙️ 首尔<br>Toh Shan Shan & Ooi Kai Yen</p><a href="#plan">探索每日行程 ↓</a>
 </section><div class="stats"><div class="tile"><b>11</b>旅行天数</div><div class="tile"><b>3</b>目的地</div><div class="tile"><b id="countdown">—</b><span id="countlabel">距离出发（天）</span></div></div>
-<section id="route"><h2>🗺️ Three cities</h2><div class="cities" id="cities"></div>
+<section id="route"><h2>🗺️ 旅行路线图</h2><div class="routecard"><h3>韩国 · 一路向北</h3><p class="muted">🌋 济州岛 → ✈️ 釜山 → 🚄 首尔</p><button class="mapbutton" id="mapopen" aria-label="放大路线图"><img src="route.svg" alt="韩国旅行路线图"><span>⛶ 点击放大</span></button><small>路线示意 · 非实际导航路径</small></div>
 </section>
-<section id="plan"><h2>📅 每日行程</h2><p class="muted" id="summary"></p><div class="bar" id="filters"></div><div class="bar"><button class="primary" id="add">＋ 新增活动</button><button id="export">导出修改</button><button id="import">导入修改</button><input type="file" id="file" accept=".json" hidden><button id="reset">恢复原始行程</button></div><select class="mobile" id="mobile"></select><div class="layout"><aside class="sidebar" id="sidebar"></aside><div id="days"></div></div>
+<section id="plan"><h2>📅 每日行程</h2><p class="muted" id="summary"></p><div class="datebar"><button id="prev">‹ 上一天</button><select id="mobile" aria-label="选择日期"></select><button id="next">下一天 ›</button></div><details class="edittools"><summary>⚙️ 行程管理</summary><div class="bar"><button class="primary" id="add">＋ 新增活动</button><button id="export">导出修改</button><button id="import">导入修改</button><input type="file" id="file" accept=".json" hidden><button id="reset">恢复原始行程</button></div></details><div id="days"></div>
 </section>
-<section id="check"><h2>🧳 出发准备</h2><div class="panel" id="checks"></div><p class="note">原表截至1月25日，26日为返程缓冲日。酒店名称、具体航班及抵达时间待确认。建议景点可根据天气调整。个人修改仅保存在当前浏览器，不会自动同步至GitHub。</p>
+<section id="check"><h2>🧳 出发准备</h2><details class="panel"><summary>查看准备清单</summary><div id="checks"></div></details><p class="note">原表截至1月25日，26日为返程缓冲日。酒店名称、具体航班及抵达时间待确认。建议景点可根据天气调整。个人修改仅保存在当前浏览器，不会自动同步至GitHub。</p>
 </section>
 </main>
 <footer>韩国冬日之旅 · 图片来源：维基共享资源（Basile Morin，CC BY-SA 4.0；lumoplank，CC0；LEESUNGWOO，CC BY-SA 3.0）。照片仅供参考。
 </footer>
-<dialog id="editor">
+<dialog id="mapdialog"><button id="mapclose">关闭 ×</button><img src="route.svg" alt="韩国旅行路线图" style="width:100%"></dialog><dialog id="editor">
 <form id="form"><h3 id="formtitle">编辑活动</h3><label>日期<select id="date"></select></label><label>时间<input id="time" required></label><label>活动名称<input id="name" required></label><label>地点（地图搜索）<input id="place"></label><label>备注<textarea id="detail" rows="3"></textarea></label><div class="bar"><button type="submit" class="primary">保存</button><button type="button" id="cancel">取消</button></div>
 </form>
 </dialog>
